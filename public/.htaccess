@@ -26,4 +26,4 @@ RewriteBase /
 # RewriteCond %{HTTP_REFERER} !^http(s)?://127\.0\.0\.9/ [NC]
 # RewriteRule \.(jpeg|jpg|gif|png|bmp)$ - [NC,F,L]
 
-RewriteRule ^((pl)/)?$ /index.php?action=main_page&lang=$2 [L]
+RewriteRule ^(([a-z]{2})/)?$ /index.php?action=main_page&lang=$2 [L]

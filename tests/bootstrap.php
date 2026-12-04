@@ -1,6 +1,4 @@
 <?php
 
 require dirname(__DIR__) . '/config/config.php';
-
-require CORE_FILE;
-require AUTOLOAD_FILE;
+require dirname(__DIR__) . '/inc/core/core.php';

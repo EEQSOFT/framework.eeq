@@ -15,7 +15,7 @@ class Error
 
     public function addError(string $error): void
     {
-        $this->error[count($this->error ?? [])] = $error;
+        $this->error[] = $error;
     }
 
     public function setError(?array $error): void

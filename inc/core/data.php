@@ -13,17 +13,9 @@ function prepareUrlText(string $text): string {
 }
 
 function prepareHtmlText(string $text): string {
-    return str_replace(array("\r\n", "\n", "\r"), '<br>', $text);
+    return Data::prepareHtmlText($text);
 }
 
-function prepareDescText(string $text): string {
-    $text = str_replace(array("\r\n", "\n", "\r"), ' ', $text);
-
-    if (strlen($text) > 200) {
-        $text = substr($text, 0, 200);
-        $text = substr($text, 0, strrpos($text, ' '));
-        $text .= '...';
-    }
-
-    return $text;
+function prepareDescText(string $text, int $length = 155): string {
+    return Data::prepareDescText($text, $length);
 }
