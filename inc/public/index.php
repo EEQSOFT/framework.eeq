@@ -3,9 +3,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/config/config.php';
-
-require_once CORE_FILE;
-require_once AUTOLOAD_FILE;
+require_once dirname(__DIR__, 2) . '/inc/core/core.php';
 
 use App\Core\{Config, CookieLogin, Data};
 
@@ -15,9 +13,10 @@ $data = new Data();
 
 $_GET['action'] ??= 'main_page';
 
-$actions = require(ACTIONS_FILE);
-$redirects = require(REDIRECTS_FILE);
-$appSettings = require(SETTINGS_FILE);
+$actions = require ACTIONS_FILE;
+$redirects = require REDIRECTS_FILE;
+$appSettings = require SETTINGS_FILE;
+
 $settings = array_key_exists($_GET['action'], $actions)
     ? $actions[$_GET['action']] : null;
 
@@ -112,6 +111,7 @@ if ($array['redirection'] ?? false) {
 $array['canonical_url'] ??= 'http'
     . (((int) $_SERVER['SERVER_PORT'] === 443) ? 's' : '') . '://'
     . $_SERVER['HTTP_HOST'] . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
 $array['main_url'] = $config->getUrl();
 $array['url'] = $array['main_url'] . $lp;
 

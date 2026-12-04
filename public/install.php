@@ -3,9 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__) . '/config/config.php';
-
-require CORE_FILE;
-require AUTOLOAD_FILE;
+require dirname(__DIR__) . '/inc/core/core.php';
 
 use App\Core\{AppException, ErrorHandler};
 

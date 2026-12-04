@@ -20,11 +20,16 @@ class MainPageValidator extends ErrorValidator
 
         if ($name === '') {
             $this->addError(FORM_MAIN_PAGE_NAME_MIN_MESSAGE);
-        } elseif (strlen($name) > 20) {
+        } elseif (mb_strlen($name, DEFAULT_CHARSET) > 20) {
             $this->addError(FORM_MAIN_PAGE_NAME_MAX_MESSAGE);
         }
 
-        if ($token !== $this->csrfToken->receiveToken()) {
+        if (
+            !hash_equals(
+                $this->csrfToken->receiveToken(),
+                $token
+            )
+        ) {
             $this->addError(FORM_TOKEN_INVALID);
         }
     }

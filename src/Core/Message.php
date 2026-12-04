@@ -17,7 +17,7 @@ class Message
 
     public function addMessage(string $message): void
     {
-        $this->message[count($this->message ?? [])] = $message;
+        $this->message[] = $message;
     }
 
     public function setMessage(?array $message): void

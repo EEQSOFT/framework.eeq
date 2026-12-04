@@ -20,7 +20,13 @@ class Html
         $error = $beforeAll;
 
         foreach ($array as $key => $value) {
-            $error .= $before . htmlspecialchars($value) . $after;
+            $error .= $before
+                . htmlspecialchars(
+                    $value,
+                    ENT_QUOTES | ENT_SUBSTITUTE,
+                    DEFAULT_CHARSET
+                )
+                . $after;
         }
 
         $error .= $afterAll . "\n";
@@ -55,7 +61,12 @@ class Html
         $toLevel = ($number > $maxLevel) ? $maxLevel : $number;
         $previousLevel = $level - 1;
         $nextLevel = $level + 1;
-        $url = htmlspecialchars($url);
+
+        $url = htmlspecialchars(
+            $url,
+            ENT_QUOTES | ENT_SUBSTITUTE,
+            DEFAULT_CHARSET
+        );
 
         $pageNavigator = $beforeAll;
 

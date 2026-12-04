@@ -11,6 +11,8 @@ interface Mail
         string $emailFrom,
         string $emailTo,
         string $subject,
-        string $message
+        string $message,
+        int $smtpPort,
+        string $charset
     ): bool;
 }

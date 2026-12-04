@@ -38,7 +38,10 @@ class UserRepository extends Repository
             WHERE u.`user_login_canonical` = :login_canonical
                 AND u.`user_password` = :password'
         )
-            ->setParameter('login_canonical', strtolower($login))
+            ->setParameter(
+                'login_canonical',
+                mb_strtolower($login, DEFAULT_CHARSET)
+            )
             ->setParameter('password', $password)
             ->getResult();
 

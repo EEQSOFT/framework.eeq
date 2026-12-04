@@ -6,14 +6,19 @@ namespace App\Core;
 
 class CsrfToken
 {
-    public function generateToken(string $name = 'csrf_token'): string
-    {
+    public function generateToken(
+        string $name = 'csrf_token',
+        int $length = 100
+    ): string {
         $randomizer = new \Random\Randomizer();
 
         $randomizerCharacters = '1234567890!@#$%^*()[]{}?'
             . 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
-        $token = $randomizer->getBytesFromString($randomizerCharacters, 100);
+        $token = $randomizer->getBytesFromString(
+            $randomizerCharacters,
+            $length
+        );
 
         $_SESSION[$name] = $token;
 

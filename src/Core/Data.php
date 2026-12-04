@@ -16,7 +16,7 @@ class Data
             }
 
             if (is_string($value)) {
-                $array[$key] = trim($value);
+                $array[$key] = mb_trim($value, null, DEFAULT_CHARSET);
             }
         }
 
@@ -36,7 +36,7 @@ class Data
                 $array[$key] = htmlspecialchars(
                     $value,
                     ENT_QUOTES | ENT_SUBSTITUTE,
-                    'UTF-8'
+                    DEFAULT_CHARSET
                 );
             }
         }
@@ -80,7 +80,7 @@ class Data
     public static function prepareUrlText(string $text): string
     {
         $text = self::prepareUtf8Text($text);
-        $text = strtolower($text);
+        $text = mb_strtolower($text, DEFAULT_CHARSET);
 
         $text = strtr(
             $text,
@@ -156,6 +156,33 @@ class Data
 
         $text = preg_replace('/-+/', '-', $text);
 
-        return trim($text, '-');
+        return mb_trim($text, '-', DEFAULT_CHARSET);
+    }
+
+    public static function prepareHtmlText(string $text): string
+    {
+        return str_replace(["\r\n", "\n", "\r"], '<br>', $text);
+    }
+
+    public static function prepareDescText(
+        string $text,
+        int $length = 155
+    ): string {
+        $text = str_replace(["\r\n", "\n", "\r"], ' ', $text);
+
+        if (mb_strlen($text, DEFAULT_CHARSET) > $length) {
+            $text = mb_substr($text, 0, $length, DEFAULT_CHARSET);
+
+            $text = mb_substr(
+                $text,
+                0,
+                mb_strrpos($text, ' ', 0, DEFAULT_CHARSET),
+                DEFAULT_CHARSET
+            );
+
+            $text .= '...';
+        }
+
+        return $text;
     }
 }

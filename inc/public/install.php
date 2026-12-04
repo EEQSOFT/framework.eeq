@@ -3,9 +3,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/config/config.php';
-
-require_once CORE_FILE;
-require_once AUTOLOAD_FILE;
+require_once dirname(__DIR__, 2) . '/inc/core/core.php';
 
 use App\Core\{Cache, Config, Manager};
 use App\Repository\SettingsRepository;
