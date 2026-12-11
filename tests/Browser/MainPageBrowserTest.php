@@ -10,6 +10,24 @@ use Symfony\Component\Panther\PantherTestCase;
 
 class MainPageBrowserTest extends PantherTestCase
 {
+    private const string MAIN_PAGE_TITLE = '<title>'
+        . 'EEQ Framework from EEQSOFT'
+        . '</title>';
+
+    private const string POLISH_MAIN_PAGE_TITLE = '<title>'
+        . 'EEQ Framework od EEQSOFT'
+        . '</title>';
+
+    private const string MAIN_PAGE_MENU_LINK = 'Angielski';
+    private const string MAIN_PAGE_FORM_BUTTON = 'Confirm';
+    private const string MAIN_PAGE_FORM_NAME = 'ADMIN';
+    private const string MAIN_PAGE_FORM_INFO = 'Welcome, Admin!';
+
+    private const string POLISH_MAIN_PAGE_MENU_LINK = 'Polish';
+    private const string POLISH_MAIN_PAGE_FORM_BUTTON = 'Potwierdź';
+    private const string POLISH_MAIN_PAGE_FORM_NAME = 'USER';
+    private const string POLISH_MAIN_PAGE_FORM_INFO = 'Witamy, User!';
+
     protected readonly HttpBrowser $browser;
 
     public function setUp(): void
@@ -41,7 +59,7 @@ class MainPageBrowserTest extends PantherTestCase
         $response = $this->browser->getResponse();
 
         $this->assertStringContainsString(
-            '<title>EEQ Framework from EEQSOFT</title>',
+            self::MAIN_PAGE_TITLE,
             (string) $response
         );
     }
@@ -52,7 +70,7 @@ class MainPageBrowserTest extends PantherTestCase
         $response = $this->browser->getResponse();
 
         $this->assertStringContainsString(
-            '<title>EEQ Framework od EEQSOFT</title>',
+            self::POLISH_MAIN_PAGE_TITLE,
             (string) $response
         );
     }
@@ -60,12 +78,16 @@ class MainPageBrowserTest extends PantherTestCase
     public function testMainPageLinkAndForm(): void
     {
         $this->browser->request('GET', '/pl/');
-        $this->browser->clickLink('Angielski');
-        $this->browser->submitForm('Confirm', ['name' => 'ADMIN']);
+        $this->browser->clickLink(self::MAIN_PAGE_MENU_LINK);
+        $this->browser->submitForm(
+            self::MAIN_PAGE_FORM_BUTTON,
+            ['name' => self::MAIN_PAGE_FORM_NAME]
+        );
+
         $response = $this->browser->getResponse();
 
         $this->assertStringContainsString(
-            'Welcome, Admin!',
+            self::MAIN_PAGE_FORM_INFO,
             (string) $response
         );
     }
@@ -73,12 +95,16 @@ class MainPageBrowserTest extends PantherTestCase
     public function testPolishMainPageLinkAndForm(): void
     {
         $this->browser->request('GET', '/');
-        $this->browser->clickLink('Polish');
-        $this->browser->submitForm('Potwierdź', ['name' => 'USER']);
+        $this->browser->clickLink(self::POLISH_MAIN_PAGE_MENU_LINK);
+        $this->browser->submitForm(
+            self::POLISH_MAIN_PAGE_FORM_BUTTON,
+            ['name' => self::POLISH_MAIN_PAGE_FORM_NAME]
+        );
+
         $response = $this->browser->getResponse();
 
         $this->assertStringContainsString(
-            'Witamy, User!',
+            self::POLISH_MAIN_PAGE_FORM_INFO,
             (string) $response
         );
     }

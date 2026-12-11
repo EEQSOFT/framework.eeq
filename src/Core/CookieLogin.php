@@ -32,13 +32,13 @@ class CookieLogin extends Controller
         );
 
         if ($cookieLoginUserData['user_active'] ?? false) {
-            $cookieLoginUserLogedSet = $ur->setCookieLoginUserLoged(
+            $cookieLoginUserLoggedSet = $ur->setCookieLoginUserLogged(
                 $cookieLoginUserData['user_id'],
                 $this->config->getRemoteAddress(),
                 $this->config->getDateTimeNow()
             );
 
-            if ($cookieLoginUserLogedSet) {
+            if ($cookieLoginUserLoggedSet) {
                 $_SESSION['id'] = $cookieLoginUserData['user_id'];
                 $_SESSION['admin'] = $cookieLoginUserData['user_admin'];
                 $_SESSION['user'] = $cookieLoginUserData['user_login'];

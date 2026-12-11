@@ -6,14 +6,8 @@ namespace App\Core;
 
 class Message
 {
-    protected ?array $message;
-    protected bool $ok;
-
-    public function __construct()
-    {
-        $this->message = null;
-        $this->ok = false;
-    }
+    protected ?array $message = null;
+    protected bool $ok = false;
 
     public function addMessage(string $message): void
     {

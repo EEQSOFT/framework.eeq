@@ -9,7 +9,7 @@ require_once dirname(__DIR__, 2) . '/inc/core/core.php';
 <html lang="en">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta charset="utf-8">
+        <meta charset="<?= DEFAULT_CHARSET ?>">
 
         <title><?= $title ?></title>
 

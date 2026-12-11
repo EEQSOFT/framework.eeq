@@ -23,7 +23,7 @@ class Html
             $error .= $before
                 . htmlspecialchars(
                     $value,
-                    ENT_QUOTES | ENT_SUBSTITUTE,
+                    ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5,
                     DEFAULT_CHARSET
                 )
                 . $after;
@@ -64,7 +64,7 @@ class Html
 
         $url = htmlspecialchars(
             $url,
-            ENT_QUOTES | ENT_SUBSTITUTE,
+            ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5,
             DEFAULT_CHARSET
         );
 

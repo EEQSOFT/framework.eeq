@@ -1,5 +1,5 @@
 <meta name="viewport" content="width=device-width">
-<meta charset="utf-8">
+<meta charset="<?= DEFAULT_CHARSET ?>">
 
 <title><?= $array['title'] ?></title>
 

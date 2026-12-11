@@ -10,13 +10,19 @@ use PHPUnit\Framework\TestCase;
 
 class MainPageValidatorTest extends TestCase
 {
+    private const string SET_UP_TOKEN = '1234567890';
+
+    private const string REGULAR_NAME = 'Name';
+    private const string EMPTY_NAME = '';
+    private const string TOO_LONG_NAME = '123456789012345678901';
+
     protected readonly string $token;
     protected readonly CsrfToken $csrfToken;
     protected readonly MainPageValidator $validator;
 
     public function setUp(): void
     {
-        $this->token = '1234567890';
+        $this->token = self::SET_UP_TOKEN;
 
         $this->csrfToken = $this->createMock(CsrfToken::class);
         $this->csrfToken->expects($this->once())
@@ -28,7 +34,11 @@ class MainPageValidatorTest extends TestCase
 
     public function testRegularNameParameterIsValid(): void
     {
-        $this->validator->validate(['Name', $this->token]);
+        $this->validator->validate([
+            self::REGULAR_NAME,
+            $this->token
+        ]);
+
         $valid = $this->validator->isValid();
 
         $this->assertTrue($valid);
@@ -36,7 +46,11 @@ class MainPageValidatorTest extends TestCase
 
     public function testEmptyNameParameterIsNotValid(): void
     {
-        $this->validator->validate(['', $this->token]);
+        $this->validator->validate([
+            self::EMPTY_NAME,
+            $this->token
+        ]);
+
         $valid = $this->validator->isValid();
 
         $this->assertFalse($valid);
@@ -44,7 +58,11 @@ class MainPageValidatorTest extends TestCase
 
     public function testTooLongNameParameterIsNotValid(): void
     {
-        $this->validator->validate(['123456789012345678901', $this->token]);
+        $this->validator->validate([
+            self::TOO_LONG_NAME,
+            $this->token
+        ]);
+
         $valid = $this->validator->isValid();
 
         $this->assertFalse($valid);

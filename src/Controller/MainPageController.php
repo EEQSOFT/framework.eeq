@@ -12,12 +12,12 @@ class MainPageController extends Controller
 {
     public function mainPageAction(array $request): array
     {
-        $mainPageValidator = new MainPageValidator($this->csrfToken);
+        $mainPageValidator = new MainPageValidator($this->getCsrfToken());
 
         $mainPageService = new MainPageService(
             $this->getManager(),
-            $this->html,
-            $this->csrfToken,
+            $this->getHtml(),
+            $this->getCsrfToken(),
             $mainPageValidator
         );
 

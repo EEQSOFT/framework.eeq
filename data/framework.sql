@@ -6,7 +6,7 @@ CREATE DATABASE IF NOT EXISTS `framework` DEFAULT CHARACTER SET utf8mb4 COLLATE 
 USE `framework`;
 
 CREATE TABLE IF NOT EXISTS `settings` (
-    `settings_version` VARCHAR(11) NOT NULL DEFAULT '1.0.0',
+    `settings_version` VARCHAR(11) NOT NULL DEFAULT '1.1.0',
     `settings_installed` TINYINT NOT NULL DEFAULT 1,
     `settings_registered` TINYINT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -41,8 +41,8 @@ CREATE TABLE IF NOT EXISTS `user` (
     `user_date_added` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
     `user_ip_updated` VARCHAR(15) NOT NULL DEFAULT '',
     `user_date_updated` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
-    `user_ip_loged` VARCHAR(15) NOT NULL DEFAULT '',
-    `user_date_loged` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
+    `user_ip_logged` VARCHAR(15) NOT NULL DEFAULT '',
+    `user_date_logged` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
     PRIMARY KEY (`user_id`),
     UNIQUE KEY `unique_login_canonical` (`user_login_canonical`),
     UNIQUE KEY `unique_email_canonical` (`user_email_canonical`),
@@ -59,8 +59,8 @@ CREATE TABLE IF NOT EXISTS `user` (
 --  KEY `user_date_added` (`user_date_added`),
 --  KEY `user_ip_updated` (`user_ip_updated`),
 --  KEY `user_date_updated` (`user_date_updated`),
---  KEY `user_ip_loged` (`user_ip_loged`),
---  KEY `user_date_loged` (`user_date_loged`)
+--  KEY `user_ip_logged` (`user_ip_logged`),
+--  KEY `user_date_logged` (`user_date_logged`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `user` (`user_id`, `user_admin`, `user_active`, `user_login`, `user_login_canonical`, `user_email`, `user_email_canonical`, `user_password`, `user_key`) VALUES

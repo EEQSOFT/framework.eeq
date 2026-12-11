@@ -2,8 +2,8 @@
 
 return [
     'main_page' => [
-        'role' => 'none',
-        'option' => 'page',
+        'role' => ROLE_NONE,
+        'option' => OPTION_PAGE,
         'name' => 'MainPage'
     ]
 ];
