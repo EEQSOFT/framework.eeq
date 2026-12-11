@@ -6,7 +6,8 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.4"
+        "php": ">=8.4",
+        "ext-intl": "*"
     },
     "autoload": {
         "psr-4": {

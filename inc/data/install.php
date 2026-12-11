@@ -68,8 +68,8 @@ $db->prepare(
         `user_date_added` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
         `user_ip_updated` VARCHAR(15) NOT NULL DEFAULT '',
         `user_date_updated` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
-        `user_ip_loged` VARCHAR(15) NOT NULL DEFAULT '',
-        `user_date_loged` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
+        `user_ip_logged` VARCHAR(15) NOT NULL DEFAULT '',
+        `user_date_logged` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
         PRIMARY KEY (`user_id`),
         UNIQUE KEY `unique_login_canonical` (`user_login_canonical`),
         UNIQUE KEY `unique_email_canonical` (`user_email_canonical`),
@@ -86,8 +86,8 @@ $db->prepare(
     --  KEY `user_date_added` (`user_date_added`),
     --  KEY `user_ip_updated` (`user_ip_updated`),
     --  KEY `user_date_updated` (`user_date_updated`),
-    --  KEY `user_ip_loged` (`user_ip_loged`),
-    --  KEY `user_date_loged` (`user_date_loged`)
+    --  KEY `user_ip_logged` (`user_ip_logged`),
+    --  KEY `user_date_logged` (`user_date_logged`)
     ) ENGINE=InnoDB DEFAULT CHARSET=" . $database['mysql']['db_names']
         . ' COLLATE=' . $database['mysql']['db_collate']
 );

@@ -18,7 +18,7 @@ class SettingsRepositoryTest extends TestCase
     public function setUp(): void
     {
         $this->settings = require SETTINGS_FILE;
-        $class = 'App\\Core\\' . DEFAULT_DATABASE_CLASS;
+        $class = CORE_NAMESPACE . DEFAULT_DATABASE_CLASS;
 
         $this->db = new $class();
         $this->rm = new Manager($this->db);

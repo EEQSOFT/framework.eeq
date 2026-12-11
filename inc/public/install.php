@@ -8,7 +8,7 @@ require_once dirname(__DIR__, 2) . '/inc/core/core.php';
 use App\Core\{Cache, Config, Manager};
 use App\Repository\SettingsRepository;
 
-$class = 'App\\Core\\' . DEFAULT_DATABASE_CLASS;
+$class = CORE_NAMESPACE . DEFAULT_DATABASE_CLASS;
 
 $config = new Config();
 $db = new $class();

@@ -35,7 +35,7 @@ class Data
             if (is_string($value) && !$this->isRawOutputKey($key)) {
                 $array[$key] = htmlspecialchars(
                     $value,
-                    ENT_QUOTES | ENT_SUBSTITUTE,
+                    ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5,
                     DEFAULT_CHARSET
                 );
             }
@@ -52,28 +52,9 @@ class Data
 
     public static function prepareUtf8Text(string $text): string
     {
-        return strtr(
-            $text,
-            [
-                'ą' => 'a',
-                'ć' => 'c',
-                'ę' => 'e',
-                'ł' => 'l',
-                'ń' => 'n',
-                'ó' => 'o',
-                'ś' => 's',
-                'ź' => 'z',
-                'ż' => 'z',
-                'Ą' => 'A',
-                'Ć' => 'C',
-                'Ę' => 'E',
-                'Ł' => 'L',
-                'Ń' => 'N',
-                'Ó' => 'O',
-                'Ś' => 'S',
-                'Ź' => 'Z',
-                'Ż' => 'Z'
-            ]
+        return transliterator_transliterate(
+            'Any-Latin; Latin-ASCII',
+            $text
         );
     }
 
@@ -95,6 +76,7 @@ class Data
                 '&copy;' => 'c',
                 '&reg;' => 'r',
                 '&amp;' => '-',
+                '&apos;' => '',
                 '&quot;' => '',
                 '&lsquo;' => '',
                 '&rsquo;' => '',

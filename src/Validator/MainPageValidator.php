@@ -10,9 +10,7 @@ class MainPageValidator extends ErrorValidator
 {
     public function __construct(
         protected readonly CsrfToken $csrfToken
-    ) {
-        parent::__construct();
-    }
+    ) {}
 
     public function validate(array $array): void
     {

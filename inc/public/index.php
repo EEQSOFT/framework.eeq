@@ -22,12 +22,12 @@ $settings = array_key_exists($_GET['action'], $actions)
 
 $cookieLogin->setCookieLogin();
 
-$settings['role'] ??= 'none';
-$settings['option'] ??= 'page';
+$settings['role'] ??= ROLE_NONE;
+$settings['option'] ??= OPTION_PAGE;
 $settings['name'] ??= 'MainPage';
 
 switch ($settings['role']) {
-    case 'user':
+    case ROLE_USER:
         if (($_SESSION['user'] ?? '') === '') {
             header('Location: ' . $config->getUrl() . $redirects['login_page']);
 
@@ -35,7 +35,7 @@ switch ($settings['role']) {
         }
 
         break;
-    case 'admin':
+    case ROLE_ADMIN:
         if (($_SESSION['admin'] ?? false) === false) {
             header('Location: ' . $config->getUrl() . $redirects['login_page']);
 
@@ -48,9 +48,28 @@ switch ($settings['role']) {
 }
 
 switch ($settings['option']) {
-    case 'page':
-        $class = 'App\\Controller\\' . $settings['name'] . 'Controller';
-        $method = $settings['name'] . 'Action';
+    case OPTION_PAGE:
+    case OPTION_DOWNLOAD:
+        $class = CONTROLLER_NAMESPACE
+            . $settings['name'] . CONTROLLER_SUFFIX;
+        $method = $settings['name'] . ACTION_SUFFIX;
+
+        $controller = new $class();
+
+        $array = $controller->$method(
+            $data->prepareInput($_REQUEST),
+            $_SESSION,
+            $_FILES,
+            $appSettings
+        );
+
+        if ($settings['option'] === OPTION_DOWNLOAD) exit;
+
+        break;
+    case OPTION_AJAX:
+        $class = AJAX_CONTROLLER_NAMESPACE
+            . $settings['name'] . CONTROLLER_SUFFIX;
+        $method = $settings['name'] . ACTION_SUFFIX;
 
         $controller = new $class();
 
@@ -62,18 +81,10 @@ switch ($settings['option']) {
         );
 
         break;
-    case 'ajax':
-        $class = 'App\\Controller\\Ajax\\' . $settings['name'] . 'Controller';
-        $method = $settings['name'] . 'Action';
-
-        $controller = new $class();
-
-        $array = $controller->$method($data->prepareInput($_REQUEST));
-
-        break;
-    case 'api':
-        $class = 'App\\Controller\\Api\\' . $settings['name'] . 'Controller';
-        $method = $settings['name'] . 'Action';
+    case OPTION_API:
+        $class = API_CONTROLLER_NAMESPACE
+            . $settings['name'] . CONTROLLER_SUFFIX;
+        $method = $settings['name'] . ACTION_SUFFIX;
 
         $controller = new $class();
 
@@ -92,8 +103,8 @@ switch ($settings['option']) {
     default:
         $array = [];
 
-        $array['layout'] = 'layout/main/main.php';
-        $array['content'] = 'default/default.php';
+        $array['layout'] = MAIN_LAYOUT;
+        $array['content'] = DEFAULT_CONTENT;
         $array['active_menu'] = '';
         $array['title'] = 'Empty Page';
         $array['desc'] = '...';
@@ -111,14 +122,13 @@ if ($array['redirection'] ?? false) {
 $array['canonical_url'] ??= 'http'
     . (((int) $_SERVER['SERVER_PORT'] === 443) ? 's' : '') . '://'
     . $_SERVER['HTTP_HOST'] . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-
 $array['main_url'] = $config->getUrl();
 $array['url'] = $array['main_url'] . $lp;
 
 $array = $data->prepareOutput($array);
 
-if ($settings['option'] === 'ajax') {
-    include '../templates/' . $array['content'];
+if ($settings['option'] === OPTION_AJAX) {
+    include TEMPLATES_DIR . $array['content'];
 } else {
-    include '../templates/' . ($array['layout'] ?? 'layout/main/main.php');
+    include TEMPLATES_DIR . ($array['layout'] ?? MAIN_LAYOUT);
 }

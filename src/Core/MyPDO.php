@@ -15,8 +15,8 @@ class MyPDO implements Database
     protected readonly string $dbPassword;
     protected readonly string $dbDatabase;
     protected readonly string $dbNames;
-    protected mixed $pdo;
-    protected mixed $stmt;
+    protected ?\PDO $pdo = null;
+    protected \PDOStatement|false|null $stmt = null;
 
     public function __construct(string $name = DEFAULT_DATABASE_NAME)
     {
@@ -29,29 +29,35 @@ class MyPDO implements Database
         $this->dbPassword = $database[$name]['db_password'];
         $this->dbDatabase = $database[$name]['db_database'];
         $this->dbNames = $database[$name]['db_names'];
-        $this->pdo = null;
-        $this->stmt = null;
     }
 
     public function connect(): void
     {
         try {
             $this->pdo = new \PDO(
-                $this->dbName . ':host=' . $this->dbHost . ':'
-                    . $this->dbPort . ';charset=' . $this->dbNames . ';'
-                    . 'dbname=' . $this->dbDatabase,
+                $this->dbName
+                    . ':host=' . $this->dbHost
+                    . ';port=' . $this->dbPort
+                    . ';charset=' . $this->dbNames
+                    . ';dbname=' . $this->dbDatabase,
                 $this->dbUser,
-                $this->dbPassword
+                $this->dbPassword,
+                [
+                    \PDO::ATTR_EMULATE_PREPARES => false,
+                    \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+                    \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC
+                ]
             );
         } catch (\PDOException $e) {
-            throw new AppException('Could not connect to the database');
+            throw new AppException(
+                'Could not connect to the database',
+                0,
+                $e
+            );
         }
-
-        $this->pdo->setAttribute(\PDO::ATTR_EMULATE_PREPARES, false);
-        $this->pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
     }
 
-    public function prepare(string $query): mixed
+    public function prepare(string $query): \PDOStatement|false
     {
         $this->stmt = $this->pdo->prepare($query);
 

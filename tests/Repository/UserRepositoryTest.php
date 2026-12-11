@@ -10,13 +10,23 @@ use PHPUnit\Framework\TestCase;
 
 class UserRepositoryTest extends TestCase
 {
+    private const int COOKIE_LOGIN_USER_LOGGED_ID = 1;
+    private const string COOKIE_LOGIN_USER_LOGGED_IP = '127.0.0.1';
+
+    private const string COOKIE_LOGIN_USER_DATA_LOGIN = 'USER';
+    private const string COOKIE_LOGIN_USER_DATA_PASSWORD = '';
+    private const int COOKIE_LOGIN_USER_DATA_ID = 1;
+    private const bool COOKIE_LOGIN_USER_DATA_ADMIN = false;
+    private const bool COOKIE_LOGIN_USER_DATA_ACTIVE = true;
+    private const string COOKIE_LOGIN_USER_DATA_NAME = 'User';
+
     protected readonly Database $db;
     protected readonly Manager $rm;
     protected readonly UserRepository $ur;
 
     public function setUp(): void
     {
-        $class = 'App\\Core\\' . DEFAULT_DATABASE_CLASS;
+        $class = CORE_NAMESPACE . DEFAULT_DATABASE_CLASS;
 
         $this->db = new $class();
         $this->rm = new Manager($this->db);
@@ -27,9 +37,9 @@ class UserRepositoryTest extends TestCase
 
     public function testSetCookieLoginUserLogedMethod(): void
     {
-        $clulSet = $this->ur->setCookieLoginUserLoged(
-            1,
-            '127.0.0.1',
+        $clulSet = $this->ur->setCookieLoginUserLogged(
+            self::COOKIE_LOGIN_USER_LOGGED_ID,
+            self::COOKIE_LOGIN_USER_LOGGED_IP,
             date('Y-m-d H:i:s')
         );
 
@@ -38,11 +48,29 @@ class UserRepositoryTest extends TestCase
 
     public function testGetCookieLoginUserDataMethod(): void
     {
-        $clud = $this->ur->getCookieLoginUserData('USER', '');
+        $clud = $this->ur->getCookieLoginUserData(
+            self::COOKIE_LOGIN_USER_DATA_LOGIN,
+            self::COOKIE_LOGIN_USER_DATA_PASSWORD
+        );
 
-        $this->assertEquals(1, $clud['user_id']);
-        $this->assertEquals(false, $clud['user_admin']);
-        $this->assertEquals(true, $clud['user_active']);
-        $this->assertEquals('User', $clud['user_login']);
+        $this->assertEquals(
+            self::COOKIE_LOGIN_USER_DATA_ID,
+            $clud['user_id']
+        );
+
+        $this->assertEquals(
+            self::COOKIE_LOGIN_USER_DATA_ADMIN,
+            $clud['user_admin']
+        );
+
+        $this->assertEquals(
+            self::COOKIE_LOGIN_USER_DATA_ACTIVE,
+            $clud['user_active']
+        );
+
+        $this->assertEquals(
+            self::COOKIE_LOGIN_USER_DATA_NAME,
+            $clud['user_login']
+        );
     }
 }

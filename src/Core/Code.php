@@ -6,12 +6,7 @@ namespace App\Core;
 
 class Code
 {
-    protected int $code;
-
-    public function __construct()
-    {
-        $this->code = 200;
-    }
+    protected int $code = 200;
 
     public function setCode(int $code): void
     {

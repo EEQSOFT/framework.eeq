@@ -68,10 +68,10 @@
             <h2>Introduction</h2>
 
             <p>
-                This application is a PHP framework.
-                It uses the MVC design pattern.
-                All you need is a personal computer with XAMPP or Docker Desktop.
-                The application requires PHP and, for example, MySQL.
+                This application is a <strong>PHP framework</strong>.
+                It uses the <strong>MVC</strong> design pattern and <strong>SOA</strong> architecture.
+                All you need is a personal computer with <strong>XAMPP</strong> or <strong>Docker Desktop</strong> (for code development) or a hosting service (finished product).
+                The application requires <strong>PHP</strong> and, for example, <strong>MySQL</strong> or another database supported by <strong>PDO</strong>.
             </p>
 
             <h3>More Information</h3>
@@ -175,17 +175,29 @@
 
             <h4>actions.php</h4>
 
+            <p>
+                In the ".htaccess" file, you must set a <strong>RewriteRule</strong> for the URL associated with an action.
+                For each action, you can define a 'role' (ROLE_NONE, ROLE_USER, ROLE_ADMIN),
+                an 'option' (OPTION_PAGE, OPTION_AJAX, OPTION_API, OPTION_DOWNLOAD),
+                and the 'name' of the controller class.
+            </p>
+
             <pre><code>
 return [
     'main_page' => [
-        'role' => 'none',
-        'option' => 'page',
+        'role' => ROLE_NONE,
+        'option' => OPTION_PAGE,
         'name' => 'MainPage'
     ]
 ];
             </code></pre>
 
             <h4>database.php</h4>
+
+            <p>
+                You can use multiple databases (supported by the <strong>PDO</strong> class) simultaneously.
+                For <strong>MySQL</strong> and <strong>Docker</strong>, you can use the following during development:
+            </p>
 
             <pre><code>
 return [
@@ -205,7 +217,7 @@ return [
 
             <pre><code>
 return [
-    'app_version' => '1.0.0',
+    'app_version' => '1.1.0',
     'app_installed' => false,
     'app_registered' => false,
     'admin_email' => 'contact@framework.eeq'
@@ -251,6 +263,12 @@ return [
 
             <h4>.htaccess</h4>
 
+            <p>
+                You can define URL paths in the ".htaccess" file (at the very bottom).
+                In this example, the "main_page" action is invoked for the home page.
+                You can find more usage examples <a href="https://github.com/EEQSOFT/emailsender.eeq">here</a>.
+            </p>
+
             <pre><code>
 ErrorDocument 403 /error.php?code=403
 ErrorDocument 404 /error.php?code=404
@@ -280,7 +298,7 @@ RewriteBase /
 # RewriteCond %{HTTP_REFERER} !^http(s)?://127\.0\.0\.9/ [NC]
 # RewriteRule \.(jpeg|jpg|gif|png|bmp)$ - [NC,F,L]
 
-RewriteRule ^((pl)/)?$ /index.php?action=main_page&lang=$2 [L]
+RewriteRule ^(([a-z]{2})/)?$ /index.php?action=main_page&lang=$2 [L]
             </code></pre>
 
             <h3>Source</h3>
@@ -299,11 +317,17 @@ RewriteRule ^((pl)/)?$ /index.php?action=main_page&lang=$2 [L]
 
             <p>
                 The "src/Core/*" directory contains all the core files of this framework.
-                Add or edit the contents of the "Controller," "Repository," "Service," and "Validator" directories.
-                Use the "autoload.php" file in "config.php" (check "config") if you don't plan to use <strong>Composer</strong>.
+                Add or edit the contents of the "Controller", "Repository", "Service", and "Validator" directories.
+                Use the "src/autoload.php" file in "config.php" (check "config") if you don't plan to use <strong>Composer</strong>.
             </p>
 
             <h4>MainPageController.php</h4>
+
+            <p>
+                Controllers can be used to redirect users to other pages.
+                They initialize service objects (application services) and inject other core objects into them.
+                They also use actions to pass values ​​(for example, data from forms).
+            </p>
 
             <pre><code>
 declare(strict_types=1);
@@ -318,12 +342,12 @@ class MainPageController extends Controller
 {
     public function mainPageAction(array $request): array
     {
-        $mainPageValidator = new MainPageValidator($this->csrfToken);
+        $mainPageValidator = new MainPageValidator($this->getCsrfToken());
 
         $mainPageService = new MainPageService(
             $this->getManager(),
-            $this->html,
-            $this->csrfToken,
+            $this->getHtml(),
+            $this->getCsrfToken(),
             $mainPageValidator
         );
 
@@ -338,6 +362,8 @@ class MainPageController extends Controller
             </code></pre>
 
             <h4>SettingsRepository.php</h4>
+
+            <p>This "SettingsRepository" class handles the application's database settings.</p>
 
             <pre><code>
 declare(strict_types=1);
@@ -393,6 +419,12 @@ class SettingsRepository extends Repository
 
             <h4>UserRepository.php</h4>
 
+            <p>
+                The "UserRepository" class contains methods for handling automatic login using cookies.
+                You can add any other methods related to the "user" database table.
+                You can find examples of how to use logging <a href="https://github.com/EEQSOFT/emailsender.eeq">here</a>.
+            </p>
+
             <pre><code>
 declare(strict_types=1);
 
@@ -402,14 +434,14 @@ use App\Core\Repository;
 
 class UserRepository extends Repository
 {
-    public function setCookieLoginUserLoged(
+    public function setCookieLoginUserLogged(
         int $user,
         string $ip,
         string $date
     ): bool {
         $this->manager->prepare(
             'UPDATE `user` u
-            SET u.`user_ip_loged` = :ip, u.`user_date_loged` = :date
+            SET u.`user_ip_logged` = :ip, u.`user_date_logged` = :date
             WHERE u.`user_id` = :user'
         )
             ->setParameter('user', $user)
@@ -432,7 +464,10 @@ class UserRepository extends Repository
             WHERE u.`user_login_canonical` = :login_canonical
                 AND u.`user_password` = :password'
         )
-            ->setParameter('login_canonical', strtolower($login))
+            ->setParameter(
+                'login_canonical',
+                mb_strtolower($login, DEFAULT_CHARSET)
+            )
             ->setParameter('password', $password)
             ->getResult();
 
@@ -451,6 +486,11 @@ class UserRepository extends Repository
             </code></pre>
 
             <h4>MainPageService.php</h4>
+
+            <p>
+                The "MainPageService" class is an example of an application service (SOA architecture).
+                It utilizes other service classes and handles the core logic for a given page.
+            </p>
 
             <pre><code>
 declare(strict_types=1);
@@ -512,6 +552,8 @@ class MainPageService
 
             <h4>MainPageValidator.php</h4>
 
+            <p>The "MainPageValidator" class validates, for example, input data from a form.</p>
+
             <pre><code>
 declare(strict_types=1);
 
@@ -533,11 +575,16 @@ class MainPageValidator extends ErrorValidator
 
         if ($name === '') {
             $this->addError(FORM_MAIN_PAGE_NAME_MIN_MESSAGE);
-        } elseif (strlen($name) > 20) {
+        } elseif (mb_strlen($name, DEFAULT_CHARSET) > 20) {
             $this->addError(FORM_MAIN_PAGE_NAME_MAX_MESSAGE);
         }
 
-        if ($token !== $this->csrfToken->receiveToken()) {
+        if (
+            !hash_equals(
+                $this->csrfToken->receiveToken(),
+                $token
+            )
+        ) {
             $this->addError(FORM_TOKEN_INVALID);
         }
     }
@@ -653,9 +700,10 @@ class MainPageValidator extends ErrorValidator
             <h2>4. Upgrade</h2>
 
             <p>
-                These EEQ Framework core classes are located in the "src/Core/*" directory.
-                You'll need to copy the new ones to the updated project and fix any inconsistencies in other application files.
-                Then open the url below:
+                Archive the existing project.
+                Copy the skeleton of the new framework into its place.
+                You'll need to copy your own old files ("Controller", "Repository", "Service", "Validator") to the updated project and fix any inconsistencies.
+                Then open the url below in your browser:
             </p>
 
             <blockquote>https://&lt;domain.com&gt;/install.php</blockquote>
@@ -664,41 +712,48 @@ class MainPageValidator extends ErrorValidator
 
             <h2>5. Change Logs</h2>
 
+            <h3>v1.1.0 - 11 December 2026</h3>
+
+            <p>
+                - Add: New Data class methods.<br>
+                - Update: Many improvements and fixes.
+            </p>
+
             <h3>v1.0.0 - 24 November 2026</h3>
 
             <p>
-                - Add: Auto installation added<br>
-                - Add: Settings classes added<br>
-                - Update: Core classes changed<br>
-                - Update: Tests classes changed<br>
-                - Fix: Prepare class fixed
+                - Add: Auto installation added.<br>
+                - Add: Settings classes added.<br>
+                - Update: Core classes changed.<br>
+                - Update: Tests classes changed.<br>
+                - Fix: Prepare class fixed.
             </p>
 
             <h3>v0.4.0 - 26 November 2025</h3>
 
             <p>
-                - Update: Core classes changed<br>
-                - Fix: MyPDO class fixed
+                - Update: Core classes changed.<br>
+                - Fix: MyPDO class fixed.
             </p>
 
             <h3>v0.3.0 - 30 June 2025</h3>
 
             <p>
-                - Add: MyPDO class added<br>
-                - Update: Core classes changed<br>
-                - Fix: Database security improvements
+                - Add: MyPDO class added.<br>
+                - Update: Core classes changed.<br>
+                - Fix: Database security improvements.
             </p>
 
             <h3>v0.2.0 - 11 June 2025</h3>
 
             <p>
-                - Update: Many classes changed<br>
-                - Fix: Many security improvements
+                - Update: Many classes changed.<br>
+                - Fix: Many security improvements.
             </p>
 
             <h3>v0.1.0 - 20 February 2025</h3>
 
-            <p>- Initial release</p>
+            <p>- Initial release.</p>
         </div>
     </body>
 </html>

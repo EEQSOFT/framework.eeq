@@ -6,12 +6,7 @@ namespace App\Core;
 
 class Error
 {
-    protected ?array $error;
-
-    public function __construct()
-    {
-        $this->error = null;
-    }
+    protected ?array $error = null;
 
     public function addError(string $error): void
     {

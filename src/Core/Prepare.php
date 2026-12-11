@@ -8,16 +8,13 @@ use App\Core\Database;
 
 class Prepare
 {
-    public array $params;
-    public mixed $stmt;
+    public array $params = [];
+    public \PDOStatement|false|null $stmt = null;
 
     public function __construct(
         protected readonly Database $database,
         protected readonly string $query
-    ) {
-        $this->params = [];
-        $this->stmt = null;
-    }
+    ) {}
 
     public function setParameter(string $search, mixed $replace): self
     {
@@ -26,7 +23,7 @@ class Prepare
         return $this;
     }
 
-    public function getResult(): mixed
+    public function getResult(): \PDOStatement|false
     {
         $this->stmt = $this->database->prepare($this->query);
 

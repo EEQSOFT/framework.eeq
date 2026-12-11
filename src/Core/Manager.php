@@ -8,7 +8,7 @@ use App\Core\{Database, Prepare, Repository};
 
 class Manager
 {
-    protected array $repository;
+    protected array $repository = [];
     protected Prepare $result;
 
     public function __construct(

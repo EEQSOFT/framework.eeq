@@ -8,14 +8,14 @@ use App\Core\Repository;
 
 class UserRepository extends Repository
 {
-    public function setCookieLoginUserLoged(
+    public function setCookieLoginUserLogged(
         int $user,
         string $ip,
         string $date
     ): bool {
         $this->manager->prepare(
             'UPDATE `user` u
-            SET u.`user_ip_loged` = :ip, u.`user_date_loged` = :date
+            SET u.`user_ip_logged` = :ip, u.`user_date_logged` = :date
             WHERE u.`user_id` = :user'
         )
             ->setParameter('user', $user)

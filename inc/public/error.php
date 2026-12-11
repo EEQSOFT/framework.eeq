@@ -11,7 +11,7 @@ $code = (int) ($_GET['code'] ?? 404);
 <html lang="en">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta charset="utf-8">
+        <meta charset="<?= DEFAULT_CHARSET ?>">
 
         <title>Error <?= $code ?></title>
 
