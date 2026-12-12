@@ -76,7 +76,6 @@ switch ($settings['option']) {
         $array = $controller->$method(
             $data->prepareInput($_REQUEST),
             $_SESSION,
-            $_FILES,
             $appSettings
         );
 
@@ -89,10 +88,10 @@ switch ($settings['option']) {
         $controller = new $class();
 
         $array = $controller->$method(
-            $_SERVER,
             $data->prepareInput(
                 json_decode(file_get_contents('php://input'), true) ?? []
-            )
+            ),
+            $appSettings
         );
 
         if ($array['redirection'] ?? false) break;
