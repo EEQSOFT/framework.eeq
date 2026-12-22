@@ -29,7 +29,10 @@ $settings['name'] ??= 'MainPage';
 switch ($settings['role']) {
     case ROLE_USER:
         if (($_SESSION['user'] ?? '') === '') {
-            header('Location: ' . $config->getUrl() . $redirects['login_page']);
+            header(
+                'Location: ' . $config->getUrl() . $lp
+                    . $redirects['login_page']
+            );
 
             exit;
         }
@@ -37,7 +40,10 @@ switch ($settings['role']) {
         break;
     case ROLE_ADMIN:
         if (($_SESSION['admin'] ?? false) === false) {
-            header('Location: ' . $config->getUrl() . $redirects['login_page']);
+            header(
+                'Location: ' . $config->getUrl() . $lp
+                    . $redirects['login_page']
+            );
 
             exit;
         }
@@ -113,7 +119,7 @@ switch ($settings['option']) {
 }
 
 if ($array['redirection'] ?? false) {
-    header('Location: ' . $config->getUrl() . $array['path']);
+    header('Location: ' . $config->getUrl() . $lp . $array['path']);
 
     exit;
 }
