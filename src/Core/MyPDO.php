@@ -69,6 +69,11 @@ class MyPDO implements Database
         return $this->stmt->execute($array);
     }
 
+    public function fetchColumn(int $column = 0): mixed
+    {
+        return $this->stmt->fetchColumn($column);
+    }
+
     public function rowCount(): int
     {
         return $this->stmt->rowCount();

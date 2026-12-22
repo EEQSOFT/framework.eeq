@@ -16,7 +16,7 @@ if (
     if ($sr->setSettingsVersion('1.1.0')) {
         $settingsData['settings_version'] = '1.1.0';
 
-        $stmt = $db->prepare(
+        $db->prepare(
             "SELECT COUNT(*)
             FROM INFORMATION_SCHEMA.COLUMNS
             WHERE TABLE_SCHEMA = DATABASE()
@@ -24,9 +24,9 @@ if (
                 AND COLUMN_NAME = 'user_ip_loged'"
         );
 
-        $stmt->execute();
+        $db->execute();
 
-        $exists = (bool) $stmt->fetchColumn();
+        $exists = (bool) $db->fetchColumn();
 
         if ($exists) {
             $db->prepare(
@@ -35,7 +35,7 @@ if (
             )->execute();
         }
 
-        $stmt = $db->prepare(
+        $db->prepare(
             "SELECT COUNT(*)
             FROM INFORMATION_SCHEMA.COLUMNS
             WHERE TABLE_SCHEMA = DATABASE()
@@ -43,9 +43,9 @@ if (
                 AND COLUMN_NAME = 'user_date_loged'"
         );
 
-        $stmt->execute();
+        $db->execute();
 
-        $exists = (bool) $stmt->fetchColumn();
+        $exists = (bool) $db->fetchColumn();
 
         if ($exists) {
             $db->prepare(
