@@ -38,14 +38,12 @@ $db->connect();
 
 $sr = $rm->getRepository(SettingsRepository::class);
 
-$stmt = $db->prepare("SHOW TABLES LIKE 'settings'");
-$ok = $db->execute();
+$db->prepare("SHOW TABLES LIKE 'settings'");
+$db->execute();
 
-foreach ($stmt as $array) {
-    break;
-}
+$exists = (bool) $db->fetchColumn();
 
-if ($ok && !empty($array)) {
+if ($exists) {
     $settingsData = $sr->getSettingsData();
 } else {
     $settingsData = [];
