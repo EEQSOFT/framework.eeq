@@ -217,7 +217,7 @@ return [
 
             <pre><code>
 return [
-    'app_version' => '1.1.0',
+    'app_version' => '1.2.0',
     'app_installed' => false,
     'app_registered' => false,
     'admin_email' => 'contact@framework.eeq'
@@ -278,7 +278,7 @@ DirectoryIndex index.html index.php /error.php?code=403
 AddHandler application/x-httpd-ea-php84 .php
 
 # php_flag register_globals off
-# php_value default_charset utf-8
+# php_value default_charset UTF-8
 # php_value date.timezone UTC
 # php_value max_execution_time 180
 # php_value memory_limit 1024M
@@ -565,9 +565,7 @@ class MainPageValidator extends ErrorValidator
 {
     public function __construct(
         protected readonly CsrfToken $csrfToken
-    ) {
-        parent::__construct();
-    }
+    ) {}
 
     public function validate(array $array): void
     {
@@ -711,6 +709,16 @@ class MainPageValidator extends ErrorValidator
             <span id="change-logs"></span>
 
             <h2>5. Change Logs</h2>
+
+            <h3>v1.2.0 - 23 December 2026</h3>
+
+            <p>
+                - Update: Database interface modified.<br>
+                - Update: MyPDO class modified.<br>
+                - Update: Authentication via API changed.<br>
+                - Update: Many other improvements.<br>
+                - Fix: Multilingual redirection fixed.
+            </p>
 
             <h3>v1.1.0 - 11 December 2026</h3>
 

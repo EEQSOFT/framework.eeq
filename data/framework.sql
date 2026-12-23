@@ -6,7 +6,7 @@ CREATE DATABASE IF NOT EXISTS `framework` DEFAULT CHARACTER SET utf8mb4 COLLATE 
 USE `framework`;
 
 CREATE TABLE IF NOT EXISTS `settings` (
-    `settings_version` VARCHAR(11) NOT NULL DEFAULT '1.1.0',
+    `settings_version` VARCHAR(11) NOT NULL DEFAULT '1.2.0',
     `settings_installed` TINYINT NOT NULL DEFAULT 1,
     `settings_registered` TINYINT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
