@@ -55,3 +55,12 @@ if (
         }
     }
 }
+
+if (
+    version_compare($settingsData['settings_version'], '1.1.0', '>=')
+    && version_compare($settingsData['settings_version'], '1.2.0', '<')
+) {
+    if ($sr->setSettingsVersion('1.2.0')) {
+        $settingsData['settings_version'] = '1.2.0';
+    }
+}
